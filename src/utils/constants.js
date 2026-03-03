@@ -1,25 +1,31 @@
-export const images = {
-    HEADER_LOGO: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/1198px-Netflix_2015_logo.svg.png?20190206123158",
-    USER_AVATAR: "https://avatars.githubusercontent.com/u/29603218?v=4"
-}
+// --- Assets ---
+import logo from "../assets/logo_rucci.svg";
+import hero1 from "../assets/banner-images/Hero_Banner_Desktop.webp";
+import hero2 from "../assets/banner-images/HERO_BANNER_2_HORIZONTAL_V3.webp";
+import hero3 from "../assets/banner-images/Hero_Banner_3.webp";
 
-// export const API_OPTIONS = {
-//     method: 'GET',
-//     headers: {
-//     accept: 'application/json',
-//     Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmZTdhMzU3MTFhNDQxNTRhNTJlY2ZlOTUyY2E1OWUzYyIsIm5iZiI6MTc2MjYxODYwMy43MDMsInN1YiI6IjY5MGY2Y2ViNDFiMGI5M2Q3OGEwYzJlNSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.os_SYaWlDmuLP4OeONbD1UU6V8qlFUJ_fL4D9T2c1tE'
-//     }
-// }
+export const IMAGES = {
+  LOGO: logo,
+  FALLBACK: logo,
+  HERO_BANNERS: hero1,
+  USER_AVATAR: logo,
+};
 
-// Set your API key here
-const apiKey = 'lQwRWnZxaIpNeHGrh8bExPDIlH5gTWIwyYXN7LVQ';
+export const BANNER_DATA = [
+  { id: 1, src: hero3, alt: "Summer Collection 2024" },
+  { id: 2, src: hero2, alt: "Exclusive Holiday Deals" },
+  { id: 3, src: hero1, alt: "Exclusive Women Deals" },
+];
 
-export const API_URL = `https://api.watchmode.com/v1/releases/?apiKey=${apiKey}`;
+// --- API Configuration ---
+const WATCHMODE_KEY = "lQwRWnZxaIpNeHGrh8bExPDIlH5gTWIwyYXN7LVQ";
 
-// export const API_OPTIONS = {
-//     method: 'GET',
-// 	headers: {
-// 		'x-rapidapi-key': 'lQwRWnZxaIpNeHGrh8bExPDIlH5gTWIwyYXN7LVQ',
-// 		'x-rapidapi-host': 'netflix133.p.rapidapi.com'
-// 	}
-// };
+export const API_ENDPOINTS = {
+  PRODUCTS: "https://dummyjson.com/products",
+  RELEASES: `https://api.watchmode.com/releases/?apiKey=${WATCHMODE_KEY}`,
+};
+
+export const API_BASE_URLS = {
+  DUMMY_JSON: "https://dummyjson.com",
+  WATCHMODE: "https://api.watchmode.com",
+};

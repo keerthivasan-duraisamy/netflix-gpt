@@ -11,7 +11,7 @@ if (!process.env.REACT_APP_TMDB_TOKEN) {
   // This will still allow local dev with the fallback token.
   // eslint-disable-next-line no-console
   console.warn(
-    "REACT_APP_TMDB_TOKEN is not set — falling back to the embedded token. Set REACT_APP_TMDB_TOKEN in Netlify environment variables for production."
+    "REACT_APP_TMDB_TOKEN is not set — falling back to the embedded token. Set REACT_APP_TMDB_TOKEN in Netlify environment variables for production.",
   );
 }
 
@@ -32,7 +32,10 @@ export const tmdbApi = createApi({
       query: ({ language = "en-US", page = 1 } = {}) =>
         `/movie/now_playing?language=${language}&page=${page}`,
     }),
+    getMovieImage: builder.query({
+      query: (movieId) => `/movie/${movieId}/images`,
+    }),
   }),
 });
 
-export const { useGetNowPlayingMoviesQuery } = tmdbApi;
+export const { useGetNowPlayingMoviesQuery, useGetMovieImageQuery } = tmdbApi;

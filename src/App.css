@@ -106,7 +106,7 @@ ul {
 
 .board-row:after {
   clear: both;
-  content: '';
+  content: "";
   display: table;
 }
 
@@ -122,3 +122,10 @@ ul {
   margin-left: 20px;
 }
 
+.bg-red-200 {
+  background-color: rgb(247, 199, 199);
+}
+
+.bg-red-500 {
+  background-color: rgb(255, 0, 0);
+}

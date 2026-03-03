@@ -6,6 +6,7 @@ import { use } from "react";
 const MainContainer = () => {
   //useMovieCollection();
   const moviesData = useSelector((store) => store?.movies?.nowPlayingMovies);
+  const movieImage = useSelector((store) => store?.movies?.movieImage);
   // const moviePoster = useSelector((store) => store?.movies?.moviePoster);
   if (!moviesData) return;
 
@@ -20,7 +21,7 @@ const MainContainer = () => {
               <MovieList
                 key={movie.id}
                 title={movie.title}
-                poster_path={movie.poster_path}
+                poster_path={movieImage + movie.poster_path}
                 overview={movie.overview}
               />
             );

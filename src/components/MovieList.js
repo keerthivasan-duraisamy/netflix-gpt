@@ -1,11 +1,15 @@
 import { useSelector } from "react-redux";
 import useMovieTrailer from "../hooks/useMovieTrailer";
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 
 const MovieList = ({ title, poster_path, overview }) => {
   // const trailerVideo = useSelector((store) => store.movies?.trailerVideo);
   // const moviePosterImage = useSelector((store) => store.movies?.moviePoster);
   // useMovieTrailer(movieTrailer, movieId);
+
+  useEffect(() => {
+    // useMovieTrailer(title, movieId);
+  }, [title]);
 
   const initialState = {
     title: title,
@@ -37,6 +41,9 @@ const MovieList = ({ title, poster_path, overview }) => {
           <h1 className="font-semibold uppercase text-xl mt-2 text-white">
             {title}
           </h1>
+          <div>
+            <img src={poster_path} alt="poster" />
+          </div>
           <p className="text-white">{overview}</p>
         </div>
       </div>

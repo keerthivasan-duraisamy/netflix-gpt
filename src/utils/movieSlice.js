@@ -18,8 +18,8 @@ const movieSlice = createSlice({
     addPopularMovies: (state, action) => {
       state.popularMovies = action.payload;
     },
-    addMoviePoster: (state, action) => {
-      state.moviePoster = action.payload;
+    addMovieImage: (state, action) => {
+      state.movieImage = action.payload;
     },
   },
 });
@@ -28,6 +28,6 @@ export const {
   addNowPlayingMovies,
   addTrailerVideo,
   addPopularMovies,
-  addMoviePoster,
+  addMovieImage,
 } = movieSlice.actions;
 export default movieSlice.reducer;

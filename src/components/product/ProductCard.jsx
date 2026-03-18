@@ -1,3 +1,4 @@
+import { Currency, DollarSign } from "lucide-react";
 import React from "react";
 
 const ProductCard = ({ product }) => {
@@ -15,10 +16,9 @@ const ProductCard = ({ product }) => {
         <h2 className="text-sm md:text-base font-bold uppercase tracking-tight text-gray-800 line-clamp-1 mb-1">
           {title}
         </h2>
-
         <div className="mt-auto">
           <p className="text-lg font-black text-blue-600 mb-3">
-            ${price.toLocaleString()}
+            <span>{"$" + price.toLocaleString()}</span>
           </p>
 
           <div className="inline-block w-full py-2.5 px-4 bg-gray-900 text-white text-xs font-bold uppercase rounded-lg opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">

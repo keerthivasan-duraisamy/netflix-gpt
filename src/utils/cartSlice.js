@@ -26,11 +26,15 @@ const cartSlice = createSlice({
     removeItem: (state, action) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
     },
+    removeAllItems: (state) => {
+      state.items = [];
+    },
     updateQuantity: () => {
       alert();
     },
   },
 });
 
-export const { addItem, removeItem, updateQuantity } = cartSlice.actions;
+export const { addItem, removeItem, removeAllItems, updateQuantity } =
+  cartSlice.actions;
 export default cartSlice.reducer;

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { API_BASE_URLS, API_ENDPOINTS } from "../utils/constants";
+import { API_ENDPOINTS } from "../utils/constants";
+import axios from "axios";
 
 const useFetchProducts = (categoryName) => {
   const [products, setProducts] = useState([]);
@@ -7,27 +8,21 @@ const useFetchProducts = (categoryName) => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    setIsLoading(true);
-    setError(null);
-
     const fetchProducts = async () => {
-      const apiUrl =
-        !categoryName || categoryName === "all"
-          ? `${API_ENDPOINTS.PRODUCTS}/?limit=41`
-          : `${API_ENDPOINTS.PRODUCTS}/category/${categoryName}`;
-
       try {
-        const response = await fetch(apiUrl);
+        setIsLoading(true);
+        setError(null);
 
-        if (!response.ok) {
-          throw new Error(`HTTP Error! Status: ${response.status}`);
-        }
+        const apiUrl =
+          !categoryName || categoryName === "all"
+            ? `${API_ENDPOINTS.PRODUCTS}/?limit=100`
+            : `${API_ENDPOINTS.PRODUCTS}/category/${categoryName}`;
 
-        const data = await response.json();
-        setProducts(data?.products || []);
+        const response = await axios.get(apiUrl);
+        setProducts(response.data?.products || []);
       } catch (err) {
-        console.error("Fetch Error:", err);
         setError(err.message);
+        setProducts([]);
       } finally {
         setIsLoading(false);
       }

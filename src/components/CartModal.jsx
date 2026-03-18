@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { removeAllItems } from "../utils/cartSlice";
+import { useNavigate } from "react-router-dom";
 
 const CartModal = ({ isOpen, onClose, handleRemoveItem }) => {
-  const cart = useSelector((store) => store.cart);
+  const navigate = useNavigate();
+  const cart = useSelector((store) => {
+    return store.cart;
+  });
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (isOpen) {
@@ -45,33 +51,53 @@ const CartModal = ({ isOpen, onClose, handleRemoveItem }) => {
               Your cart is empty.
             </p>
           ) : (
-            cart.items.map((item) => (
-              <div
-                key={item.id}
-                className="flex gap-4 border-b border-gray-100 pb-4"
+            <div>
+              <button
+                className="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow mb-5"
+                onClick={() => {
+                  dispatch(removeAllItems(cart));
+                }}
               >
-                <img
-                  src={item.thumbnail}
-                  alt={item.title}
-                  className="w-20 h-20 object-cover rounded"
-                />
-                <div className="flex-1">
-                  <h4 className="font-medium text-gray-900">{item.title}</h4>
-                  <div className="flex justify-between items-center mt-2">
-                    <span className="font-bold">{item.price}</span>
+                Remove All
+              </button>
+              {cart.items.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex gap-4 border-b border-gray-100 pb-4"
+                >
+                  <img
+                    src={item.thumbnail}
+                    alt={item.title}
+                    className="w-20 h-20 object-cover rounded"
+                  />
+                  <div className="flex-1">
+                    <h4 className="font-medium text-gray-900">{item.title}</h4>
+                    <div className="flex justify-between items-center mt-2">
+                      <span className="font-bold">{item.price}</span>
 
-                    <button
-                      className="text-xs text-red-600 underline hover:text-red-800"
-                      onClick={() => {
-                        handleRemoveItem(item.id);
-                      }}
-                    >
-                      Remove
-                    </button>
+                      <button
+                        className="text-xs text-red-600 underline hover:text-red-800"
+                        onClick={() => {
+                          handleRemoveItem(item.id);
+                        }}
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
                 </div>
+              ))}
+              <div>
+                <button
+                  className="w-full bg-black text-white py-3 rounded-md hover:bg-gray-800 transition"
+                  onClick={() => {
+                    navigate("/checkout");
+                  }}
+                >
+                  Go to Checkout
+                </button>
               </div>
-            ))
+            </div>
           )}
         </div>
       </aside>

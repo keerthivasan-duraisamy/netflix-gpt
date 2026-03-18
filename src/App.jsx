@@ -1,10 +1,11 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "./pages/Home";
 import ProductList from "./pages/ProductList";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
-import Login from "./pages/Login";
+// import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import { ThemeProvider } from "./context/ThemeProvider";
@@ -27,6 +28,7 @@ import { useQuery } from "@apollo/client/react";
 
 const App = () => {
   // const { loading, error, data } = useQuery(GET_LOCATIONS);
+  const Login = lazy(() => import("./pages/Login"));
 
   const router = createBrowserRouter([
     {
@@ -59,7 +61,11 @@ const App = () => {
     },
     {
       path: "/login",
-      element: <Login />,
+      element: (
+        <Suspense fallback={<div>Loading...</div>}>
+          <Login />
+        </Suspense>
+      ),
     },
     {
       path: "/profile",

@@ -16,13 +16,13 @@ const BreadCrumbs = () => {
           const to = `/${pathnames.slice(0, index + 1).join("/")}`;
 
           return last ? (
-            <li key={to} aria-current="page">
-              {" "}
-              / {value}
+            <li key={to} aria-current="page" className="capitalize">
+              {" > "}
+              {value}
             </li>
           ) : (
-            <li key={to}>
-              / <Link to={to}>{value}</Link>
+            <li key={to} className="capitalize">
+              {"> "} <Link to={to}>{value}</Link>
             </li>
           );
         })}
